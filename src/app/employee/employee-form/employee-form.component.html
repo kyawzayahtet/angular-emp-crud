@@ -1,0 +1,48 @@
+
+
+
+
+<div class="container mt-3 ">
+  <div class="row">
+    <div class="col">
+      <div class="card">
+        <div class="card-header">
+          <h3> {{formName}}</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="formGroup">
+            <div class="mb-3">
+              <label class="form-label">FirstName</label>
+              <input type="text" name="firstName"
+                     [ngClass]="formGroup.get('firstName')?.touched &&
+                      formGroup.get('firstName')?.hasError('required') ? 'is-invalid':''"
+                     class="form-control" formControlName="firstName" required >
+              <small *ngIf="formGroup.get('firstName')?.hasError('required')  &&
+               formGroup.get('firstName')?.touched" class="invalid-feedback">First Name is required.</small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">LastName</label>
+              <input type="text" name="lastName"
+                     class="form-control" formControlName="lastName" >
+            </div>
+            <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="text" name="email"
+                   class="form-control" formControlName="email" >
+          </div>
+          @if (switchButton) {
+            <button class="btn btn-primary" (click)="updateEmployee()">Update Employee</button>
+
+          }
+          @else {
+           
+          
+            <button class="btn btn-primary" (click)="saveEmployee()">Save Employee</button>
+          }
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
